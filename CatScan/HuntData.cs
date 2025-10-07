@@ -250,7 +250,7 @@ public static partial class HuntData
         {815, ShB_Zone("Amh Araeng",
             B("Worm of the Well"), B("Juggler Hecatomb"), A("Maliktender"), A("Sugaar"), S("Tarchia")
         )},
-        {816, ShB_Zone("Il Mheg",
+        {816, ShB_Zone("Il Mheg", 2,
             B("Domovoi"), B("Vulpangue"), A("O Poorest Pauldia"), A("The Mudman"), S("Aglaope")
         )},
         {817, ShB_Zone("The Rak'tika Greatwood",
@@ -284,7 +284,7 @@ public static partial class HuntData
         )},
 
     // -- Dawntrail
-        {1187, DT_Zone("Urqopacha", 1,
+        {1187, DT_Zone("Urqopacha", 3,
             B("Mad Maguey"), B("Chupacabra"), A("Nechuciho"), A("Queen Hawk"), S("Kirlirger the Abhorrent")
         )},
         {1188, DT_Zone("Kozama'uka", 1,
@@ -293,7 +293,7 @@ public static partial class HuntData
         {1189, DT_Zone("Yak T'el", 1,
             B("Leafsource Hadoll Ja"), B("Xty'iinbek"), A("Starcrier"), A("Rrax Yity'a"), S("Neyoozoteel")
         )},
-        {1190, DT_Zone("Shaaloani", 1,
+        {1190, DT_Zone("Shaaloani", 3,
             B("Nopalitender Fabuloso"), B("Uktena"), A("Yehehetoaua'pyo"), A("Keheniheyamewi"), S("Sansheya"), FATE("Ttokrrone")
         )},
         {1191, DT_Zone("Heritage Found", 1,
