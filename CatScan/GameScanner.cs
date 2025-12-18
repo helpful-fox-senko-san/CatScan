@@ -386,7 +386,7 @@ public class GameScanner : IDisposable
 
     private void UpdateWorldId()
     {
-        var localPlayer = DalamudService.ClientState.LocalPlayer;
+        var localPlayer = DalamudService.ObjectTable.LocalPlayer;
 
         if (localPlayer == null)
         {

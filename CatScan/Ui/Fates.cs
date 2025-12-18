@@ -41,7 +41,7 @@ public partial class MainWindow : Window, IDisposable
                 return (int)(a.EndTimeUtc - b.EndTimeUtc).TotalSeconds;
         });
 
-        var playerPos = DalamudService.ClientState.LocalPlayer?.Position ?? Vector3.Zero;
+        var playerPos = DalamudService.ObjectTable.LocalPlayer?.Position ?? Vector3.Zero;
 
         using var table = ImRaii.Table("FateTable", 4, ImGuiTableFlags.Reorderable | ImGuiTableFlags.Resizable | ImGuiTableFlags.Borders | ImGuiTableFlags.Sortable | ImGuiTableFlags.Hideable);
         ImGui.TableSetupColumn("Name", ImGuiTableColumnFlags.WidthStretch | ImGuiTableColumnFlags.NoHide);
