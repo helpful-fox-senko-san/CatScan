@@ -239,10 +239,10 @@ public class Notifications : IDisposable
             bool isFATE = !fate.IsCE && !fate.PotFate;
 
             if (Plugin.Configuration.OccultSoundAlertFATE && isFATE)
-                Plugin.Notifications.PlaySfx("ping2.wav");
+                Plugin.Notifications.PlaySfx("ping1.wav");
 
             if (Plugin.Configuration.OccultSoundAlertPotFATE && fate.PotFate)
-                Plugin.Notifications.PlaySfx("ping1.wav");
+                Plugin.Notifications.PlaySfx("ping2.wav");
 
             if (Plugin.Configuration.OccultSoundAlertCE && isCE)
                 Plugin.Notifications.PlaySfx("ping3.wav");
