@@ -73,6 +73,7 @@ public class ScanResult
 public class ScannedFate
 {
     public bool Epic;
+    public bool PotFate; // Occult Crescent pot FATE
     public string Name = string.Empty;
     public string EnglishName = string.Empty;
     public float RawX;
@@ -202,8 +203,10 @@ public static class HuntModel
     public static System.DateTime LastFailedFateUtc = System.DateTime.MinValue;
     public static string LastFailedFateName = string.Empty;
 
-    // Last ended CE time for
+    // Last ended CE time and last Pot FATE time for Occult Crescent
     public static System.DateTime LastEndedCEUtc = System.DateTime.MinValue;
+    public static System.DateTime LastPotFateUtc = System.DateTime.MinValue;
+    public static bool LastPotFateNorth = false;
 
     // --- Page data in and out for per-zone persistence
 

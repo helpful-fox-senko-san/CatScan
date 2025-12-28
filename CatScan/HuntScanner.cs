@@ -329,6 +329,7 @@ public class HuntScanner
                 Name = fate.Name,
                 EnglishName = fate.EnglishName,
                 Epic = HuntData.EpicFates.Contains(fate.EnglishName),
+                PotFate = fate.EnglishName.EndsWith(" Pots"),
                 FirstSeenTimeUtc = HuntModel.UtcNow,
                 IsCE = fate.IsCE,
                 Bonus = fate.Bonus,
@@ -340,6 +341,12 @@ public class HuntScanner
 
             if (HuntModel.Territory.ZoneId == 827) // Hydatos
                 SynthesizeNewEurekaNM(activeFate, fate);
+
+            if (activeFate.PotFate)
+            {
+                HuntModel.LastPotFateUtc = HuntModel.UtcNow;
+                HuntModel.LastPotFateNorth = fate.EnglishName == "Persistent Pots";
+            }
         }
     }
 
@@ -440,6 +447,8 @@ public class HuntScanner
         HuntModel.LastFailedFateUtc = HuntModel.UtcNow;
         HuntModel.LastFailedFateName = string.Empty;
         HuntModel.LastEndedCEUtc = System.DateTime.MinValue;
+        HuntModel.LastPotFateUtc = System.DateTime.MinValue;
+        HuntModel.LastPotFateNorth = false;
 
         // Clear non-A rank monsters
         //todo...

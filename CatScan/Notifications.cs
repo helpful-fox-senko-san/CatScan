@@ -234,15 +234,14 @@ public class Notifications : IDisposable
         // Optional ping / auto-map for Occult Crescent FATEs
         if (HuntModel.Territory.ZoneData.Expansion == Expansion.Occult)
         {
-            bool isPotFATE = fate.EnglishName.EndsWith(" Pots");
             bool isLargeScale = HuntData.OccultLargeScaleBattles.Contains(fate.EnglishName);
             bool isCE = fate.IsCE && !isLargeScale;
-            bool isFATE = !fate.IsCE && !isPotFATE;
+            bool isFATE = !fate.IsCE && !fate.PotFate;
 
             if (Plugin.Configuration.OccultSoundAlertFATE && isFATE)
                 Plugin.Notifications.PlaySfx("ping2.wav");
 
-            if (Plugin.Configuration.OccultSoundAlertPotFATE && isPotFATE)
+            if (Plugin.Configuration.OccultSoundAlertPotFATE && fate.PotFate)
                 Plugin.Notifications.PlaySfx("ping1.wav");
 
             if (Plugin.Configuration.OccultSoundAlertCE && isCE)
@@ -251,7 +250,7 @@ public class Notifications : IDisposable
             if (Plugin.Configuration.OccultAutoOpenFATE && isFATE)
                 OpenMapLink(fate.MapX, fate.MapY);
 
-            if (Plugin.Configuration.OccultAutoOpenPotFATE && isPotFATE)
+            if (Plugin.Configuration.OccultAutoOpenPotFATE && fate.PotFate)
                 OpenMapLink(fate.MapX, fate.MapY);
 
             if (Plugin.Configuration.OccultAutoOpenCE && isCE)

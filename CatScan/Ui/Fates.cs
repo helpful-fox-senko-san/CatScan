@@ -210,8 +210,10 @@ public partial class MainWindow : Window, IDisposable
         if (HuntModel.Territory.ZoneId == 146)
             DrawNunyTime();
         else if (HuntModel.Territory.ZoneData.Expansion == Expansion.Occult)
+        {
+            DrawPotFateCooldown();
             DrawCECooldown();
-
+        }
     }
 
     private void DrawNunyTime()

@@ -232,11 +232,31 @@ public partial class MainWindow : Window, IDisposable
         if (HuntModel.LastEndedCEUtc == DateTime.MinValue)
             return;
         var span = HuntModel.LastEndedCEUtc - HuntModel.UtcNow;
-        var secs = System.Math.Floor(span.TotalSeconds) + 180;
-        if (secs < 0)
+        var secs = double.Floor(span.TotalSeconds) + 180;
+        if (secs < -5.0)
             return;
-        span = TimeSpan.FromSeconds(secs);
+        span = TimeSpan.FromSeconds(double.Max(0.0, secs));
         using var pushColor = ImRaii.PushColor(ImGuiCol.Text, _textColorDead);
-        ImGuiHelpers.CenteredText(span.ToString());
+        ImGuiHelpers.CenteredText($"CE: {span}");
+    }
+
+    private void DrawPotFateCooldown()
+    {
+        if (HuntModel.LastPotFateUtc == DateTime.MinValue)
+            return;
+        // Don't draw the timer while the pot fate is still up
+        foreach (var fate in HuntModel.ActiveFateValues)
+        {
+            if (fate.PotFate)
+                return;
+        }
+        var span = HuntModel.LastPotFateUtc - HuntModel.UtcNow;
+        var secs = double.Floor(span.TotalSeconds) + 1800;
+        if (secs < -10.0)
+            return;
+        span = TimeSpan.FromSeconds(double.Max(0.0, secs));
+        using var pushColor = ImRaii.PushColor(ImGuiCol.Text, _textColorKc);
+        var ns = HuntModel.LastPotFateNorth ? "South" : "North";
+        ImGuiHelpers.CenteredText($"Pots: {span} ({ns})");
     }
 }

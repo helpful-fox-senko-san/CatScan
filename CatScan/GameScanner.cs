@@ -760,7 +760,7 @@ public class GameScanner : IDisposable
 
                 // Fates report an inital position of 0,0 after spawning
                 // Skip the fate until it reports real data
-                if (pos.X == 0.0 && pos.Y == 0.0)
+                if (pos.X == 0.0 && pos.Z == 0.0)
                     continue;
 
                 cachedFate = new GameFate(){
