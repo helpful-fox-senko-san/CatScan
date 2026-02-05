@@ -299,7 +299,7 @@ public static partial class HuntData
         {1191, DT_Zone("Heritage Found", 1,
             B("Gallowsbeak"), B("Gargant"), A("Heshuala"), A("Urna Variabilis"), S("Atticus the Primogenitor")
         )},
-        {1192, DT_Zone("Living Memory", 2,
+        {1192, DT_Zone("Living Memory", 1,
             B("Jewel Bearer"), B("13th Child"), A("Sally the Sweeper"), A("Cat's Eye"), S("The Forecaster"), FATE("Mica the Magical Mu")
         )},
 
