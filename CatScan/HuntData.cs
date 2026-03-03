@@ -250,7 +250,7 @@ public static partial class HuntData
         {815, ShB_Zone("Amh Araeng",
             B("Worm of the Well"), B("Juggler Hecatomb"), A("Maliktender"), A("Sugaar"), S("Tarchia")
         )},
-        {816, ShB_Zone("Il Mheg", 2,
+        {816, ShB_Zone("Il Mheg",
             B("Domovoi"), B("Vulpangue"), A("O Poorest Pauldia"), A("The Mudman"), S("Aglaope")
         )},
         {817, ShB_Zone("The Rak'tika Greatwood",
@@ -290,7 +290,7 @@ public static partial class HuntData
         {1188, DT_Zone("Kozama'uka", 1,
             B("The Slammer"), B("Go'ozoabek'be"), A("Pkuucha"), A("The Raintriller"), S("Ihnuxokiy")
         )},
-        {1189, DT_Zone("Yak T'el", 1,
+        {1189, DT_Zone("Yak T'el", 2,
             B("Leafsource Hadoll Ja"), B("Xty'iinbek"), A("Starcrier"), A("Rrax Yity'a"), S("Neyoozoteel")
         )},
         {1190, DT_Zone("Shaaloani", 1,
