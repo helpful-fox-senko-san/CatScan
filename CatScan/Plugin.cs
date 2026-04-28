@@ -31,12 +31,13 @@ public sealed class Plugin : IDalamudPlugin
 
         _gameScanner = new GameScanner();
         Scanner = new HuntScanner(_gameScanner);
-        Notifications = new Notifications(Scanner);
 
         MainWindow = new MainWindow(_gameScanner);
         ConfigWindow = new ConfigWindow(_gameScanner);
         WindowSystem.AddWindow(Plugin.MainWindow);
         WindowSystem.AddWindow(Plugin.ConfigWindow);
+
+        Notifications = new Notifications(Scanner);
 
         DalamudService.CommandManager.AddHandler(HuntCommandName, new CommandInfo(OnHuntCommand)
         {

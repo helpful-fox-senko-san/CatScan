@@ -449,7 +449,7 @@ public class GameScanner : IDisposable
         UnregisterFrameworkUpdate();
     }
 
-    private void OnTerritoryChanged(ushort id)
+    private void OnTerritoryChanged(uint id)
     {
         _territoryChanged = true;
         RegisterFrameworkUpdate();
@@ -637,7 +637,7 @@ public class GameScanner : IDisposable
 
             var bnpc = (obj as IBattleNpc);
 
-            if (bnpc == null || bnpc.BattleNpcKind != BattleNpcSubKind.Enemy)
+            if (bnpc == null || bnpc.BattleNpcKind != BattleNpcSubKind.Combatant)
                 continue;
 
             var id = obj.EntityId;
@@ -703,7 +703,7 @@ public class GameScanner : IDisposable
             {
                 var dirty = false;
 
-                if (state == FateState.WaitingForEnd || state == FateState.Ended)
+                if (state == FateState.Ending || state == FateState.Ended)
                 {
                     cachedFate.State = FateState.Ended;
                     cachedFate.ProgressPct = (float)fate.Progress;
@@ -729,7 +729,7 @@ public class GameScanner : IDisposable
                     dirty = true;
                 }
 
-                if (state != FateState.Preparation)
+                if (state != FateState.Preparing)
                 {
                     var pct = (float)fate.Progress;
 
@@ -745,7 +745,7 @@ public class GameScanner : IDisposable
             }
             else
             {
-                if (state == FateState.WaitingForEnd || state == FateState.Ended)
+                if (state == FateState.Ending || state == FateState.Ended)
                     continue;
 
                 var startTime = fate.StartTimeEpoch;
@@ -753,8 +753,8 @@ public class GameScanner : IDisposable
 
                 // Fates may temporarily appear in the Running state but without the timer set up
                 // Forcing the state to Preparation ensures that it will continue to be polled until the timer is set
-                if (state != FateState.Preparation && (startTime == 0 || duration == 0))
-                    state = FateState.Preparation;
+                if (state != FateState.Preparing && (startTime == 0 || duration == 0))
+                    state = FateState.Preparing;
 
                 var pos = fate.Position;
 
@@ -768,7 +768,7 @@ public class GameScanner : IDisposable
                     _cachedName = GameData.IsEnglish ? null : fate.Name.ToString(),
                     X = pos.X,
                     Z = pos.Z,
-                    EndTimeUtc = state == FateState.Preparation ? null : System.DateTimeOffset.FromUnixTimeSeconds(startTime + duration).UtcDateTime,
+                    EndTimeUtc = state == FateState.Preparing ? null : System.DateTimeOffset.FromUnixTimeSeconds(startTime + duration).UtcDateTime,
                     State = state,
                     Bonus = fate.HasBonus
                 };
@@ -815,7 +815,7 @@ public class GameScanner : IDisposable
             var state = ceState switch {
                 DynamicEventState.NotActive => FateState.Ended,
                 DynamicEventState.BattleUnderway => FateState.Running,
-                _ => FateState.Preparation,
+                _ => FateState.Preparing,
             };
 
             if (ce->Progress == 100)
@@ -868,7 +868,7 @@ public class GameScanner : IDisposable
             }
             else
             {
-                if (state == FateState.WaitingForEnd || state == FateState.Ended)
+                if (state == FateState.Ending || state == FateState.Ended)
                     continue;
 
                 var endTime = ce->FinishTimeEpoch;
@@ -880,7 +880,7 @@ public class GameScanner : IDisposable
                     _cachedName = GameData.IsEnglish ? null : ce->Name.ToString(),
                     X = pos.X,
                     Z = pos.Z,
-                    EndTimeUtc = state == FateState.Preparation ? null : System.DateTimeOffset.FromUnixTimeSeconds(endTime).UtcDateTime,
+                    EndTimeUtc = state == FateState.Preparing ? null : System.DateTimeOffset.FromUnixTimeSeconds(endTime).UtcDateTime,
                     State = state
                 };
                 ++_stats.GameStringReads;
@@ -917,7 +917,7 @@ public class GameScanner : IDisposable
             ClearCache(false);
 
             if (_territoryChanged || _zoneId < 0)
-                _zoneId = DalamudService.ClientState.TerritoryType;
+                _zoneId = (int)DalamudService.ClientState.TerritoryType;
 
             if (_worldId < 0) UpdateWorldId();
             if (_worldId < 0) return;

@@ -269,10 +269,10 @@ public static partial class HuntData
             B("Iravati"), B("Vajrakumara"), A("Yilan"), A("Sugriva"), S("Sphatika"), FATE("Daivadipa"),
             KC("Vajralangula"), KC("Pisaca"), KC("Asvattha")
         )},
-        {958, EW_Zone("Garlemald",
+        {958, EW_Zone("Garlemald", 2,
             B("Emperor's Rose"), B("Warmonger"), A("Minerva"), A("Aegeiros"), S("Armstrong")
         )},
-        {959, EW_Zone("Mare Lamentorum",
+        {959, EW_Zone("Mare Lamentorum", 2,
             B("Genesis Rock"), B("Daphnia Magna"), A("Lunatender Queen"), A("Mousse Princess"), S("Ruminator"),
             KC("Thinker"), KC("Wanderer"), KC("Weeper")
         )},

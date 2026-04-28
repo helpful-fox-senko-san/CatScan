@@ -164,7 +164,7 @@ public class HuntScanner
         activeFate.ProgressPct = gameFate.ProgressPct;
 
         // XXX: Activate CEs immediately so preparation phase timers are displayed
-        if (gameFate.State != FateState.Preparation || gameFate.IsCE)
+        if (gameFate.State != FateState.Preparing || gameFate.IsCE)
         {
             activeFate.EndTimeUtc = gameFate.EndTimeUtc ?? System.DateTime.MinValue;
             activeFate.Running = true;
