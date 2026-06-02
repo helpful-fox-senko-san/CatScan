@@ -269,10 +269,10 @@ public static partial class HuntData
             B("Iravati"), B("Vajrakumara"), A("Yilan"), A("Sugriva"), S("Sphatika"), FATE("Daivadipa"),
             KC("Vajralangula"), KC("Pisaca"), KC("Asvattha")
         )},
-        {958, EW_Zone("Garlemald", 2,
+        {958, EW_Zone("Garlemald",
             B("Emperor's Rose"), B("Warmonger"), A("Minerva"), A("Aegeiros"), S("Armstrong")
         )},
-        {959, EW_Zone("Mare Lamentorum", 2,
+        {959, EW_Zone("Mare Lamentorum",
             B("Genesis Rock"), B("Daphnia Magna"), A("Lunatender Queen"), A("Mousse Princess"), S("Ruminator"),
             KC("Thinker"), KC("Wanderer"), KC("Weeper")
         )},
@@ -284,22 +284,22 @@ public static partial class HuntData
         )},
 
     // -- Dawntrail
-        {1187, DT_Zone("Urqopacha", 1,
+        {1187, DT_Zone("Urqopacha",
             B("Mad Maguey"), B("Chupacabra"), A("Nechuciho"), A("Queen Hawk"), S("Kirlirger the Abhorrent")
         )},
-        {1188, DT_Zone("Kozama'uka", 1,
+        {1188, DT_Zone("Kozama'uka",
             B("The Slammer"), B("Go'ozoabek'be"), A("Pkuucha"), A("The Raintriller"), S("Ihnuxokiy")
         )},
-        {1189, DT_Zone("Yak T'el", 2,
+        {1189, DT_Zone("Yak T'el",
             B("Leafsource Hadoll Ja"), B("Xty'iinbek"), A("Starcrier"), A("Rrax Yity'a"), S("Neyoozoteel")
         )},
-        {1190, DT_Zone("Shaaloani", 1,
+        {1190, DT_Zone("Shaaloani",
             B("Nopalitender Fabuloso"), B("Uktena"), A("Yehehetoaua'pyo"), A("Keheniheyamewi"), S("Sansheya"), FATE("Ttokrrone")
         )},
-        {1191, DT_Zone("Heritage Found", 1,
+        {1191, DT_Zone("Heritage Found",
             B("Gallowsbeak"), B("Gargant"), A("Heshuala"), A("Urna Variabilis"), S("Atticus the Primogenitor")
         )},
-        {1192, DT_Zone("Living Memory", 1,
+        {1192, DT_Zone("Living Memory",
             B("Jewel Bearer"), B("13th Child"), A("Sally the Sweeper"), A("Cat's Eye"), S("The Forecaster"), FATE("Mica the Magical Mu")
         )},
 
