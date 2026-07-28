@@ -52,6 +52,23 @@ public static partial class HuntData
             new OccultCE("Eternal Watch", ""),
             new OccultCE("Calamity Bound", "Crescent Inkstain")
         )},
+        {1346, OccultCEList( // North Horn
+            new OccultCE("Forbidden Folios", ""),
+            new OccultCE("Tiny Terror", ""),
+            new OccultCE("A Beast Unleashed", ""),
+            new OccultCE("Imbalanced Diet", ""),
+            new OccultCE("Accept No Imitators", ""),
+            new OccultCE("Lost on the Wind", ""), // quest
+            new OccultCE("Dark Artistry", ""),
+            new OccultCE("Ahead of the Competition", ""),
+            new OccultCE("Familiar Tactics", ""),
+            new OccultCE("Appalling Behavior", ""),
+            new OccultCE("Quarried Away", ""),
+            new OccultCE("Doubled Trouble", "Crescent Blackguard"),
+            new OccultCE("Many Mouths to Feed", ""),
+            new OccultCE("Cursed Resurgence", ""),
+            new OccultCE("Web of Terror", "")
+        )},
     };
 
     public readonly static HashSet<string> OccultLargeScaleBattles = new HashSet<string>{

@@ -237,7 +237,8 @@ public partial class ConfigWindow : Window, IDisposable
                     {
                         var x = ((41.0f / 1.0f) * ((ce->Position.X + 1024.0f) / 2048.0f)) + 1.0f - 0.0f;
                         var y = ((41.0f / 1.0f) * ((ce->Position.Z + 1024.0f) / 2048.0f)) + 1.0f - 0.0f;
-                        GameFunctions.OpenMapLink(x, y);
+        DalamudService.Log.Warning($"CE #{eventIndex}: {ce->Name.ToString()} @ {x} , {y}");
+                        //GameFunctions.OpenMapLink(x, y);
                     }
 
                     ImGui.TableNextColumn();

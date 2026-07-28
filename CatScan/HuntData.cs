@@ -296,7 +296,7 @@ public static partial class HuntData
         {1190, DT_Zone("Shaaloani",
             B("Nopalitender Fabuloso"), B("Uktena"), A("Yehehetoaua'pyo"), A("Keheniheyamewi"), S("Sansheya"), FATE("Ttokrrone")
         )},
-        {1191, DT_Zone("Heritage Found",
+        {1191, DT_Zone("Heritage Found", 2,
             B("Gallowsbeak"), B("Gargant"), A("Heshuala"), A("Urna Variabilis"), S("Atticus the Primogenitor")
         )},
         {1192, DT_Zone("Living Memory",
@@ -434,6 +434,10 @@ public static partial class HuntData
             KC("Crescent Panther"),
             KC("Crescent Monk"),
             KC("Crescent Inkstain")
+        )},
+
+        {1346, Occult_Zone("North Horn",
+            KC("Crescent Blackguard")
         )}
     };
 

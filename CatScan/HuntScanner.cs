@@ -329,7 +329,7 @@ public class HuntScanner
                 Name = fate.Name,
                 EnglishName = fate.EnglishName,
                 Epic = HuntData.EpicFates.Contains(fate.EnglishName),
-                PotFate = fate.EnglishName.EndsWith(" Pots"),
+                PotFate = fate.EnglishName.EndsWith(" Pots") || fate.EnglishName == "Daylight Pottery" || fate.EnglishName == "In a Pot of Bother",
                 FirstSeenTimeUtc = HuntModel.UtcNow,
                 IsCE = fate.IsCE,
                 Bonus = fate.Bonus,
@@ -345,7 +345,7 @@ public class HuntScanner
             if (activeFate.PotFate)
             {
                 HuntModel.LastPotFateUtc = HuntModel.UtcNow;
-                HuntModel.LastPotFateNorth = fate.EnglishName == "Persistent Pots";
+                HuntModel.LastPotFateNorth = fate.EnglishName == "Persistent Pots" || fate.EnglishName == "Daylight Pottery";
             }
         }
     }
