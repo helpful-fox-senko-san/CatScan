@@ -437,7 +437,10 @@ public static partial class HuntData
         )},
 
         {1346, Occult_Zone("North Horn",
-            KC("Crescent Blackguard")
+            KC("Crescent Big Horn"),
+            KC("Crescent Blackguard"),
+            KC("Crescent Hellhound"),
+            KC("Crescent Wamoura")
         )}
     };
 
