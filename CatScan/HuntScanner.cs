@@ -446,28 +446,29 @@ public class HuntScanner
 
         _kcEnemies.Clear();
 
-        // Clear the active fate list
-        HuntModel.Fates.Clear();
-        HuntModel.LastFailedFateUtc = HuntModel.UtcNow;
-        HuntModel.LastFailedFateName = string.Empty;
-        HuntModel.LastEndedCEUtc = System.DateTime.MinValue;
-        HuntModel.LastPotFateUtc = System.DateTime.MinValue;
-        HuntModel.LastPotFateNorth = false;
-
-        // Clear non-A rank monsters
-        //todo...
-
-        // If its Eureka/Bozja, clear everything, because we can't track instances
-        if (HuntModel.Territory.ZoneData.Expansion == Expansion.Eureka
-         || HuntModel.Territory.ZoneData.Expansion == Expansion.Bozja
-         || HuntModel.Territory.ZoneData.Expansion == Expansion.Occult)
+        // An unneccessary call happens after debug deserialization
+        // Avoid wiping out data by checking for this case
+        if (zoneInfo.ZoneId != HuntModel.Territory.ZoneId)
         {
-            // An unneccessary call happens after debug deserialization
-            // Avoid wiping out data by checking for this case
-            if (zoneInfo.ZoneId != HuntModel.Territory.ZoneId)
+            HuntModel.Fates.Clear();
+
+            // TODO: This stuff should probably be included in the zone cache
+            HuntModel.LastFailedFateUtc = HuntModel.UtcNow;
+            HuntModel.LastFailedFateName = string.Empty;
+            HuntModel.LastEndedCEUtc = System.DateTime.MinValue;
+            HuntModel.LastPotFateUtc = System.DateTime.MinValue;
+            HuntModel.LastPotFateNorth = false;
+
+            // Clear non-A rank monsters
+            //todo...
+
+            // If its Eureka/Bozja, clear everything, because we can't track instances
+            if (HuntModel.Territory.ZoneData.Expansion == Expansion.Eureka
+            || HuntModel.Territory.ZoneData.Expansion == Expansion.Bozja
+            || HuntModel.Territory.ZoneData.Expansion == Expansion.Occult)
             {
-                HuntModel.KillCountLog.Clear();
-                HuntModel.ScanResults.Clear();
+                    HuntModel.KillCountLog.Clear();
+                    HuntModel.ScanResults.Clear();
             }
         }
 

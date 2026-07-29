@@ -80,22 +80,23 @@ public class ScannedFate
     public float RawZ;
     public float MapX;
     public float MapY;
-    public float ProgressPct;
-    public bool Bonus;
+
+    [JsonIgnore] public float ProgressPct;
+    [JsonIgnore] public bool Bonus;
     [JsonIgnore] public bool Missing = true;
 
     public bool IsCE = false;
 
-    // Fates may be started only after talking to an NPC, or have a brief intro sequence that plays out
-    public bool Running = false;
+    // Some FATEs are only started after talking to an NPC, or have a brief intro sequence that plays out
+    [JsonIgnore] public bool Running = false;
 
     public System.DateTime FirstSeenTimeUtc;
-    public System.DateTime LastSeenTimeUtc;
+    //public System.DateTime LastSeenTimeUtc;
     public System.DateTime EndTimeUtc;
 
     public System.TimeSpan FirstSeenAgo => HuntModel.UtcNow - FirstSeenTimeUtc;
+    //public System.TimeSpan LastSeenAgo => Missing ? HuntModel.UtcNow - LastSeenTimeUtc : System.TimeSpan.Zero;
     public System.TimeSpan TimeRemaining => Running ? (EndTimeUtc - HuntModel.UtcNow) : System.TimeSpan.Zero;
-    public System.TimeSpan LastSeenAgo => Missing ? HuntModel.UtcNow - LastSeenTimeUtc : System.TimeSpan.Zero;
 }
 
 public class KillCount
@@ -147,6 +148,11 @@ public class ZoneCacheEntry
 {
     public Dictionary<string, ScanResult> ScanResults = new();
     public List<KillCount> KillCountLog = new();
+
+    // Caching scanned FATEs is not reliable in field zones because the instances can not be distinguished
+    // This is only for the debug tab's import/export feature, and only if you remain in the same instance
+    // ( also if we can identify instances some day this can be actually useful )
+    public Dictionary<string, ScannedFate> Fates = new();
 }
 
 public class HuntModelLock : IDisposable
@@ -329,11 +335,25 @@ public static class HuntModel
 
     public static string Serialize()
     {
+        // XXX: For now, just fill out the FATE data here, as we're not really caching them
+        // Also, we only include CEs for now, as respawn times are all I care about
+        CurrentZoneCacheEntry.Fates.Clear();
+        foreach (var f in Fates)
+        {
+            if (f.Value.IsCE || f.Value.PotFate)
+                CurrentZoneCacheEntry.Fates[f.Key] = f.Value;
+        }
+
         JsonSerializerOptions opt = new();
         opt.IncludeFields = true;
         opt.IgnoreReadOnlyProperties = true;
         opt.WriteIndented = true;
-        return JsonSerializer.Serialize(ZoneCache, opt);
+        var result = JsonSerializer.Serialize(ZoneCache, opt);
+
+        // Again, we're not really caching fate data right now
+        CurrentZoneCacheEntry.Fates.Clear();
+
+        return result;
     }
 
     public static void Deserialize(string json)
@@ -353,5 +373,18 @@ public static class HuntModel
 
         // After deserialization we need to update the current zone reference
         CurrentZoneCacheEntry = ForZone(Territory.ZoneId, Territory.Instance);
+
+        // Merge imported FATEs -- right now this will just be CEs, for the purpose of importing respawn timers
+        // For FATEs we have never seen before this loads in the full data (we don't have a way to look it up)
+        // otherwise, we just update FirstSeenTime, since we already know all of the non-transient data for the FATE.
+        foreach (var f in CurrentZoneCacheEntry.Fates)
+        {
+            if (Fates.TryGetValue(f.Key, out var existing))
+                existing.FirstSeenTimeUtc = f.Value.FirstSeenTimeUtc;
+            else
+                Fates[f.Key] = f.Value;
+        }
+
+        // XXX: We should recalculate LastEndedCE and LastPotFate data here too but we don't ...
     }
 }
