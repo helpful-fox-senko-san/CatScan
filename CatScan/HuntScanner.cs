@@ -155,7 +155,11 @@ public class HuntScanner
     private void UpdateActiveFate(ScannedFate activeFate, GameFate gameFate)
     {
         if (activeFate.Missing)
+        {
+            // This is a respawn of a FATE / CE which was already cleared this instance
+            activeFate.FirstSeenTimeUtc = HuntModel.UtcNow;
             NewFate?.Invoke(activeFate);
+        }
         activeFate.RawX = gameFate.X;
         activeFate.RawZ = gameFate.Z;
         activeFate.MapX = ToMapOrd(gameFate.X, _zoneData.MapOffsetX, _zoneData.MapScale);
