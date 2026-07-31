@@ -45,7 +45,7 @@ public static partial class HuntData
             new OccultCE("Trial by Claw", ""),
             new OccultCE("Flame of Dusk", ""),
             new OccultCE("From Times Bygone", "Crescent Byblos"),
-            new OccultCE("The Black Regiment", "Crescent Panther"),
+            new OccultCE("The Black Regiment", ""),
             new OccultCE("Scourge of the Mind", "Crescent Monk"),
             new OccultCE("Crawling Death", ""),
             new OccultCE("The Unbridled", ""),
