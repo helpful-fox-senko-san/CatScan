@@ -63,7 +63,7 @@ public partial class MainWindow : Window, IDisposable
             {
                 var respawnTime = TimeSpan.FromHours(2);
 
-                if (ce.CEName == "Calamity Bound")
+                if (!ce.KCName.IsNullOrEmpty())
                     respawnTime = TimeSpan.FromHours(1);
 
                 respawnIn = respawnTime - (HuntModel.UtcNow - firstSeen);
