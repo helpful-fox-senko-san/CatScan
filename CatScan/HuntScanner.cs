@@ -315,6 +315,28 @@ public class HuntScanner
         });
     }
 
+    private void ClearOccultKC(string englishName)
+    {
+        if (!HuntData.OccultZones.TryGetValue(HuntModel.Territory.ZoneId, out var occultZone))
+            return;
+
+        foreach (var ce in occultZone.CEs)
+        {
+            if (ce.CEName == englishName)
+            {
+                foreach (var kcLogEntry in HuntModel.KillCountLog)
+                {
+                    if (kcLogEntry.EnglishName == ce.KCName)
+                    {
+                        kcLogEntry.Killed = 0;
+                        kcLogEntry.Missing = 0;
+                    }
+                }
+                break;
+            }
+        }
+    }
+
     private void OnFate(GameFate fate)
     {
         using var modelLock = HuntModel.Lock();
@@ -378,6 +400,9 @@ public class HuntScanner
         }
         else
         {
+            if (HuntModel.Territory.ZoneData.Expansion == Expansion.Occult)
+                ClearOccultKC(fate.EnglishName);
+
             // Large scale battles do not influence the global cooldown
             if (!HuntData.LargeScaleBattles.Contains(fate.EnglishName)
              && !HuntData.OccultLargeScaleBattles.Contains(fate.EnglishName))
