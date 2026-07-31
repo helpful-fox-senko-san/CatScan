@@ -165,6 +165,7 @@ public class HuntScanner
         activeFate.MapX = ToMapOrd(gameFate.X, _zoneData.MapOffsetX, _zoneData.MapScale);
         activeFate.MapY = ToMapOrd(gameFate.Z, _zoneData.MapOffsetY, _zoneData.MapScale);
         activeFate.Missing = false;
+        activeFate.LastSeenTimeUtc = HuntModel.UtcNow;
         activeFate.ProgressPct = gameFate.ProgressPct;
 
         // XXX: Activate CEs immediately so preparation phase timers are displayed

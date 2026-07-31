@@ -91,11 +91,11 @@ public class ScannedFate
     [JsonIgnore] public bool Running = false;
 
     public System.DateTime FirstSeenTimeUtc;
-    //public System.DateTime LastSeenTimeUtc;
-    public System.DateTime EndTimeUtc;
+    public System.DateTime LastSeenTimeUtc;
+    [JsonIgnore] public System.DateTime EndTimeUtc;
 
     public System.TimeSpan FirstSeenAgo => HuntModel.UtcNow - FirstSeenTimeUtc;
-    //public System.TimeSpan LastSeenAgo => Missing ? HuntModel.UtcNow - LastSeenTimeUtc : System.TimeSpan.Zero;
+    public System.TimeSpan LastSeenAgo => Missing ? HuntModel.UtcNow - LastSeenTimeUtc : System.TimeSpan.Zero;
     public System.TimeSpan TimeRemaining => Running ? (EndTimeUtc - HuntModel.UtcNow) : System.TimeSpan.Zero;
 }
 

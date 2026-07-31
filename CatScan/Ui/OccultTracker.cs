@@ -38,7 +38,7 @@ public partial class MainWindow : Window, IDisposable
             var color = _textColorGone;
             TimeSpan respawnIn = TimeSpan.Zero;
             float hpPct = 0.0f;
-            DateTime firstSeen = DateTime.MinValue;
+            DateTime lastSeen = DateTime.MinValue;
             bool dead = false;
 
             ScannedFate? scanResult = null;
@@ -51,7 +51,7 @@ public partial class MainWindow : Window, IDisposable
                 hpPct = 100.0f - scanResult.ProgressPct;
                 if (scanResult.Missing)
                     hpPct = 0.0f;
-                firstSeen = scanResult.FirstSeenTimeUtc;
+                lastSeen = scanResult.LastSeenTimeUtc;
                 dead = (hpPct == 0.0f);
             }
             else
@@ -66,7 +66,7 @@ public partial class MainWindow : Window, IDisposable
                 if (!ce.KCName.IsNullOrEmpty())
                     respawnTime = TimeSpan.FromHours(1);
 
-                respawnIn = respawnTime - (HuntModel.UtcNow - firstSeen);
+                respawnIn = respawnTime - (HuntModel.UtcNow - lastSeen);
                 if (respawnIn < TimeSpan.Zero)
                 {
                     respawnIn = TimeSpan.Zero;
