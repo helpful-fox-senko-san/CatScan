@@ -429,7 +429,6 @@ public static partial class HuntData
             KC("Crescent Garula"),
             KC("Crescent Fan"),
             KC("Crescent Petalodite"),
-            KC("Crescent Aetherscab"),
             KC("Crescent Byblos"),
             KC("Crescent Monk"),
             KC("Crescent Inkstain")
