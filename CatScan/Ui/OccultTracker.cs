@@ -200,8 +200,18 @@ public partial class MainWindow : Window, IDisposable
 
                     if (activeFate != null)
                     {
-                        // TODO: Create a fake timer
                         var timeRemaining = activeFate.TimeRemaining;
+
+                        // Large scale CEs don't report a valid start/end time during preparation,
+                        // so simulate the prep countdown from when the CE was first seen
+                        if (HuntData.OccultLargeScaleBattles.Contains(activeFate.EnglishName))
+                        {
+                            var spoofedEnd = activeFate.FirstSeenTimeUtc + TimeSpan.FromMinutes(5.0) + TimeSpan.FromSeconds(30.0);
+                            var spoofed = spoofedEnd - HuntModel.UtcNow;
+                            if (timeRemaining <= TimeSpan.Zero)
+                                timeRemaining = spoofed;
+                        }
+
                         // The fate has ended so it should not be visible anymore
                         if (timeRemaining <= TimeSpan.Zero)
                             timeRemaining = TimeSpan.Zero;

@@ -72,7 +72,8 @@ public static partial class HuntData
     };
 
     public readonly static HashSet<string> OccultLargeScaleBattles = new HashSet<string>{
-        "The Forked Tower: Blood"
+        "The Forked Tower: Blood",
+        "The Forked Tower: Magic"
     };
 
     public static bool IsOccultZone(int zoneId)

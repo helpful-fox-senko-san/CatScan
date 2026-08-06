@@ -102,6 +102,16 @@ public partial class MainWindow : Window, IDisposable
         {
             var str = f.Name;
             var timeRemaining = f.TimeRemaining;
+
+            // Large scale CEs don't report a valid start/end time during preparation,
+            // so simulate the prep countdown from when the CE was first seen
+            if (HuntData.OccultLargeScaleBattles.Contains(f.EnglishName))
+            {
+                var spoofedEnd = f.FirstSeenTimeUtc + TimeSpan.FromMinutes(5.0) + TimeSpan.FromSeconds(30.0);
+                var spoofed = spoofedEnd - HuntModel.UtcNow;
+                if (timeRemaining <= TimeSpan.Zero)
+                    timeRemaining = spoofed;
+            }
             ImGui.TableNextRow();
             ImGui.TableNextColumn();
 
