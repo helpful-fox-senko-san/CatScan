@@ -42,7 +42,7 @@ public partial class ConfigWindow : Window, IDisposable
             }
 
             b = Plugin.Configuration.SoundAlertFATE;
-            if (ImGui.Checkbox("FATE", ref b))
+            if (ImGui.Checkbox("World Boss", ref b))
             {
                 Plugin.Configuration.SoundAlertFATE = b;
                 Plugin.Configuration.Save();
@@ -94,7 +94,7 @@ public partial class ConfigWindow : Window, IDisposable
             using var disabled = ImRaii.Disabled(!Plugin.Configuration.AutoOpenEnabled);
 
             b = Plugin.Configuration.AutoOpenFATE;
-            if (ImGui.Checkbox("FATE", ref b))
+            if (ImGui.Checkbox("World Boss", ref b))
             {
                 Plugin.Configuration.AutoOpenFATE = b;
                 Plugin.Configuration.Save();
@@ -123,7 +123,7 @@ public partial class ConfigWindow : Window, IDisposable
             using var disabled = ImRaii.Disabled(!Plugin.Configuration.AutoFlagEnabled);
 
             b = Plugin.Configuration.AutoFlagFATE;
-            if (ImGui.Checkbox("FATE", ref b))
+            if (ImGui.Checkbox("World Boss", ref b))
             {
                 Plugin.Configuration.AutoFlagFATE = b;
                 Plugin.Configuration.Save();
@@ -131,7 +131,7 @@ public partial class ConfigWindow : Window, IDisposable
 
             ImGui.SameLine();
             b = Plugin.Configuration.AutoFlagS;
-            if (ImGui.Checkbox("S", ref b))
+            if (ImGui.Checkbox("S Rank", ref b))
             {
                 Plugin.Configuration.AutoFlagS = b;
                 Plugin.Configuration.Save();
@@ -139,7 +139,7 @@ public partial class ConfigWindow : Window, IDisposable
 
             ImGui.SameLine();
             b = Plugin.Configuration.AutoFlagA;
-            if (ImGui.Checkbox("A", ref b))
+            if (ImGui.Checkbox("A Rank", ref b))
             {
                 Plugin.Configuration.AutoFlagA = b;
                 Plugin.Configuration.Save();
@@ -147,7 +147,7 @@ public partial class ConfigWindow : Window, IDisposable
 
             ImGui.SameLine();
             b = Plugin.Configuration.AutoFlagB;
-            if (ImGui.Checkbox("B", ref b))
+            if (ImGui.Checkbox("B Rank", ref b))
             {
                 Plugin.Configuration.AutoFlagB = b;
                 Plugin.Configuration.Save();
