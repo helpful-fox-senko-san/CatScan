@@ -35,6 +35,7 @@ public class Configuration : IPluginConfiguration
     public bool ShowMissingKC { get; set; } = false;
 
     public bool SpecialFieldOps { get; set; } = true;
+    public bool MuteInCE { get; set; } = true;
 
     public bool OccultSoundAlertFATE { get; set; } = false;
     public bool OccultSoundAlertCE { get; set; } = false;

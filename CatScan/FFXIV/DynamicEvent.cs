@@ -27,6 +27,7 @@ public unsafe partial struct DynamicEventManager
 {
     public const int TableSize = 16;
     [FieldOffset(0x8)] public fixed byte Events[0x1D0 * TableSize];
+    [FieldOffset(0x1D7C)] public ushort CurrentEventId;
     [FieldOffset(0x1D7E)] public sbyte CurrentEventIdx; // -1 or index of registered/deployed DynamicEvent
 
     public unsafe DynamicEvent* GetEvent(int idx) =>

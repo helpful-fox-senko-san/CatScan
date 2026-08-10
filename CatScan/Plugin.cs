@@ -21,6 +21,7 @@ public sealed class Plugin : IDalamudPlugin
 
     public static bool BetweenAreas => _gameScanner.BetweenAreas || _gameScanner.BetweenZones;
     public static bool Occupied => _gameScanner.Occupied;
+    public static ushort CurrentEventId => _gameScanner.CurrentEventId;
 
     public Plugin(IDalamudPluginInterface pluginInterface)
     {

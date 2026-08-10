@@ -238,6 +238,9 @@ public class Notifications : IDisposable
             bool isCE = fate.IsCE && !isLargeScale;
             bool isFATE = !fate.IsCE && !fate.PotFate;
 
+            if (Plugin.Configuration.MuteInCE && Plugin.CurrentEventId != 0)
+                return;
+
             if (Plugin.Configuration.OccultSoundAlertFATE && isFATE)
                 Plugin.Notifications.PlaySfx("ping1.wav");
 

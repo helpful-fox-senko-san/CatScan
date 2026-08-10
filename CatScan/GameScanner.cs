@@ -179,10 +179,12 @@ public class GameScanner : IDisposable
     private bool _occupied = false;
     private bool _territoryChanged = false;
     private bool _scanningEnabled = false;
+    private ushort _currentEventId = 0;
 
     public bool BetweenAreas => _betweenAreas;
     public bool BetweenZones => _betweenZones;
     public bool Occupied => _occupied;
+    public ushort CurrentEventId => _currentEventId;
 
     // Expose some state for debugging
     internal int EnemyCacheSize => _enemyCache.Count;
@@ -414,6 +416,7 @@ public class GameScanner : IDisposable
             _enemyCache.Clear();
             _fateCache.Clear();
             _lostIds.Clear();
+            _currentEventId = 0;
             RegisterFrameworkUpdate();
 
             // Emitting a zone change lets HuntScanner clear its own tracking data
@@ -801,9 +804,11 @@ public class GameScanner : IDisposable
     {
         var dynamicEventManager = DynamicEventManager.GetDynamicEventManager();
 
-        // Not in Bozja/Zadnor
+        // Not in Bozja/Zadnor/OC
         if (dynamicEventManager == null)
             return;
+
+        _currentEventId = dynamicEventManager->CurrentEventId;
 
         _stats.FateTableRows += DynamicEventManager.TableSize;
 

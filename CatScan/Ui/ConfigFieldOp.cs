@@ -91,5 +91,15 @@ public partial class ConfigWindow : Window, IDisposable
                 }
             }
         }
+
+        ImGui.Separator();
+
+        b = Plugin.Configuration.MuteInCE;
+        if (ImGui.Checkbox("Mute notifications while in a CE", ref b))
+        {
+            Plugin.Configuration.MuteInCE = b;
+            Plugin.Configuration.Save();
+        }
+        ImGui.TextWrapped("Suppress alerts while participating in a CE or large scale battle.");
     }
 }
