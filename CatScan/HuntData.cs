@@ -176,7 +176,7 @@ public static partial class HuntData
         )},
 
     // -- Black Shroud
-        {148, ARR_Zone("Central Shroud",
+        {148, ARR_Zone("Central Shroud", 8,
             B("White Joker"), A("Forneus"), S("Laideronnette"), FATE("Odin")
         )},
         {152, ARR_Zone("East Shroud",
