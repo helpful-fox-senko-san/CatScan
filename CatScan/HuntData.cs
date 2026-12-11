@@ -176,7 +176,7 @@ public static partial class HuntData
         )},
 
     // -- Black Shroud
-        {148, ARR_Zone("Central Shroud", 8,
+        {148, ARR_Zone("Central Shroud",
             B("White Joker"), A("Forneus"), S("Laideronnette"), FATE("Odin")
         )},
         {152, ARR_Zone("East Shroud",
@@ -296,7 +296,7 @@ public static partial class HuntData
         {1190, DT_Zone("Shaaloani",
             B("Nopalitender Fabuloso"), B("Uktena"), A("Yehehetoaua'pyo"), A("Keheniheyamewi"), S("Sansheya"), FATE("Ttokrrone")
         )},
-        {1191, DT_Zone("Heritage Found", 2,
+        {1191, DT_Zone("Heritage Found",
             B("Gallowsbeak"), B("Gargant"), A("Heshuala"), A("Urna Variabilis"), S("Atticus the Primogenitor")
         )},
         {1192, DT_Zone("Living Memory",
